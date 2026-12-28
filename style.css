@@ -49,3 +49,16 @@ body>main,body>.site-header,body>.site-footer{position:relative;z-index:1}
 .hero-typewriter{white-space:nowrap;font-size:clamp(23px,2.75vw,40px)}
 @media(max-width:950px){.hero-visual:after{width:285px;height:285px;top:62px;border-width:15px}.portrait-frame img{transform:translateY(32px) scale(1.16)}}
 @media(max-width:700px){.hero-visual:after{width:230px;height:230px;top:48px;border-width:13px}.portrait-frame img{transform:translateY(28px) scale(1.16)}.visual-label{left:0;bottom:0;font-size:10px;padding:6px 8px}.hero h1{min-height:2.8em}.hero-typewriter{font-size:clamp(18px,5.2vw,29px)}}
+
+/* The original YTDM artwork replaces the placeholder illustration. */
+.art-download{padding:18px;background:radial-gradient(ellipse at 50% 50%,#20313d 0%,#111d2a 75%);direction:initial}
+.art-download:after{display:none}
+.art-download img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 15px 24px #0006)}
+@media(max-width:700px){.art-download{padding:10px}}
+
+/* A third featured row introduces landing pages and storefront interfaces. */
+.art-web-design{padding:25px;background:radial-gradient(circle at 75% 20%,#ff9d4930,transparent 35%),linear-gradient(145deg,#212d38,#10202d)}
+.web-demo{width:min(100%,470px);height:220px;transform:rotate(-3deg);background:#f7f1e8;color:#18252f;box-shadow:0 20px 45px #0007;border:5px solid #263a47;border-radius:8px;overflow:hidden}
+.web-demo-top{height:30px;background:#182937;display:flex;align-items:center;gap:5px;padding:0 12px;direction:ltr}.web-demo-top i{width:6px;height:6px;border-radius:50%;background:#ff9d49}.web-demo-top i:nth-child(2){background:#e6c495}.web-demo-top i:nth-child(3){background:#9cbec6}.web-demo-top span{margin-left:auto;color:#b4c5ca;font:700 9px Arial,sans-serif;letter-spacing:.1em}
+.web-demo-body{height:calc(100% - 30px);display:grid;grid-template-columns:1fr 120px;gap:15px;padding:19px 20px;align-items:center}.web-demo-body small{display:block;color:#a65b2c;font:700 9px Arial,sans-serif;direction:ltr;text-align:right}.web-demo-body strong{display:block;font-size:24px;line-height:1.4;font-weight:900}.web-demo-cta{display:inline-block;margin-top:12px;padding:5px 12px;background:#f28d64;color:#18252f;font-size:9px;font-weight:800}.web-demo-product{height:130px;background:linear-gradient(140deg,#e4ad78,#be684f);border-radius:60px 60px 14px 14px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff}.web-demo-product b{font:900 38px Arial,sans-serif}.web-demo-product em{font:700 10px Arial,sans-serif;letter-spacing:.18em}.web-demo-product span{position:absolute;bottom:-10px;width:95px;height:18px;background:#a04f3a70;filter:blur(12px)}
+@media(max-width:700px){.art-web-design{padding:14px}.web-demo{height:180px}.web-demo-body{grid-template-columns:1fr 90px;padding:12px}.web-demo-body strong{font-size:18px}.web-demo-product{height:110px}}

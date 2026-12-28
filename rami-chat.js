@@ -1,6 +1,6 @@
 (()=>{
 const endpoint=document.currentScript.dataset.worker||'';
-const source=new URL('./knowledge.json',document.currentScript.src);
+const source=new URL('./knowledge.json?v=11',document.currentScript.src);
 let db={
   "price": {
     "title": "كم بتكلّف فكرتي؟",
@@ -311,7 +311,7 @@ let db={
   },
   "contact": {
     "title": "تواصل مع رامي",
-    "answer": "افتح واتساب وراجع الرسالة قبل إرسالها. إذا ما اشتغل رابط اسم المستخدم، بتلاقي وسائل التواصل بقسم تواصل معي.",
+    "answer": "بتحب تترك إيميلك أو رقمك ليتواصل معك رامي بموضوع عام؟ أو تفضّل نخبرك بكل جديد عن مشاريعنا وخدماتنا؟ اختار اللي بناسبك.",
     "questions": [
       "تواصل",
       "اتواصل",
@@ -322,9 +322,11 @@ let db={
       "whatsapp"
     ],
     "follow": [
+      "callback",
+      "news",
       "meeting"
     ],
-    "message": "مرحبًا رامي، حاب أحكي معك بخصوص مشروع."
+    "message": "مرحبًا رامي، عندي استفسار عام."
   },
   "private": {
     "title": "",
@@ -383,20 +385,265 @@ let db={
   },
   "hello": {
     "title": "",
-    "answer": "أهلًا وسهلًا! كيف بقدر أساعدك بمشروعك؟",
+    "answer": "أهلًا وسهلًا فيك! أنا مساعد رامي. عندك فكرة مشروع حاب نحكي عنها، أو بتحب تشوف أعمال رامي؟",
     "questions": [
       "مرحبا",
       "هلا",
       "السلام عليكم",
       "اهلا",
       "hello",
-      "hi"
+      "hi",
+      "مرحب",
+      "مرحبتين",
+      "يا هلا",
+      "اهلين",
+      "هلا والله",
+      "هلا وغلا",
+      "اهلا وسهلا",
+      "هاي",
+      "هلو",
+      "الو",
+      "هلا فيك",
+      "حياك الله",
+      "يا مرحبا",
+      "يا مرحبا فيك",
+      "سلام",
+      "تحياتي",
+      "السلاام",
+      "👋",
+      "hey"
+    ],
+    "follow": [
+      "work",
+      "services",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "salam": {
+    "title": "",
+    "answer": "وعليكم السلام ورحمة الله وبركاته، حيّاك الله! كيف بقدر أساعدك؟",
+    "questions": [
+      "السلام عليكم",
+      "سلام عليكم",
+      "السلام عليكو",
+      "السلام عليكم ورحمة الله",
+      "سلام عليكم ورحمة الله وبركاته",
+      "السلامو عليكم"
     ],
     "follow": [
       "services",
-      "price",
+      "work",
       "meeting"
     ],
+    "message": ""
+  },
+  "morning": {
+    "title": "",
+    "answer": "صباح النور والسرور! شو حاب تعرف عن شغل رامي؟",
+    "questions": [
+      "صباح الخير",
+      "صباح النور",
+      "يسعد صباحك",
+      "صباح الورد",
+      "صباحو",
+      "good morning"
+    ],
+    "follow": [
+      "services",
+      "work",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "evening": {
+    "title": "",
+    "answer": "مساء النور! أهلًا فيك، كيف بقدر أساعدك؟",
+    "questions": [
+      "مساء الخير",
+      "مساء النور",
+      "مسا الخير",
+      "مساء الورد",
+      "مساء الفل",
+      "يسعد مساك",
+      "good evening"
+    ],
+    "follow": [
+      "services",
+      "work",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "health": {
+    "title": "",
+    "answer": "بخير، شكرًا لسؤالك! إن شاء الله تكون بخير. شو حاب نحكي اليوم؟",
+    "questions": [
+      "كيفك",
+      "كيف حالك",
+      "كيف الحال",
+      "شو اخبارك",
+      "كيف احوالك",
+      "شلونك",
+      "ازيك",
+      "عامل ايه",
+      "شو الاخبار",
+      "كيف امورك",
+      "كيف حالكم",
+      "اخبارك ايه",
+      "كيف الحال يا رامي",
+      "how are you"
+    ],
+    "follow": [
+      "services",
+      "work",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "who": {
+    "title": "",
+    "answer": "أنا مساعد رامي الافتراضي. بقدر أعرّفك على أعماله وخدماته وأساعدك ترتّب موعد معه.",
+    "questions": [
+      "مين انت",
+      "من انت",
+      "انت مين",
+      "شو اسمك",
+      "ما اسمك",
+      "انت رامي",
+      "انت روبوت",
+      "هل انت انسان",
+      "انت بوت",
+      "مين معي",
+      "مين معاي",
+      "who are you"
+    ],
+    "follow": [
+      "services",
+      "work",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "help": {
+    "title": "",
+    "answer": "أكيد، تفضّل! اكتب سؤالك أو احكيلي شو حاب تنجز. ممكن نبدأ بنوع المشروع أو التكلفة أو طلب موعد.",
+    "questions": [
+      "بدي اسال",
+      "ممكن اسال",
+      "عندي سؤال",
+      "استفسار",
+      "ممكن سؤال",
+      "ممكن مساعدة",
+      "بدي مساعدة",
+      "ساعدني",
+      "شو بتقدر تعمل",
+      "كيف بتساعدني",
+      "ممكن تساعدني",
+      "كيف ابدا",
+      "help"
+    ],
+    "follow": [
+      "services",
+      "work",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "thanks": {
+    "title": "",
+    "answer": "الله يعافيك ويسعدك! إذا عندك سؤال ثاني أنا جاهز.",
+    "questions": [
+      "شكرا",
+      "شكرًا لك",
+      "مشكور",
+      "تسلم",
+      "يسلمو",
+      "يعطيك العافية",
+      "يعطيك العافيه",
+      "الله يعطيك العافيه",
+      "بارك الله فيك",
+      "جزاك الله خيرا",
+      "thanks",
+      "thank you"
+    ],
+    "follow": [],
+    "message": ""
+  },
+  "bye": {
+    "title": "",
+    "answer": "في أمان الله، نورتنا!",
+    "questions": [
+      "مع السلامة",
+      "باي",
+      "الى اللقاء",
+      "تصبح على خير",
+      "في امان الله",
+      "سلامات",
+      "bye"
+    ],
+    "follow": [],
+    "message": ""
+  },
+  "ok": {
+    "title": "",
+    "answer": "تمام، بتحب تشوف نماذج أعمال أو نرتّب تواصل مع رامي؟",
+    "questions": [
+      "تمام",
+      "ماشي",
+      "حلو",
+      "ممتاز",
+      "اوكي",
+      "طيب",
+      "ok"
+    ],
+    "follow": [
+      "services",
+      "work",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "callback": {
+    "title": "أترك إيميلي أو رقمي ليتواصل معي رامي",
+    "questions": [
+      "اترك رقمي",
+      "اترك رقم موبايلي",
+      "اترك لك رقمي",
+      "اترك ايميلي",
+      "اترك بريدي",
+      "يتواصل معي",
+      "تواصلوا معي",
+      "اتصل بي",
+      "اتصلوا فيني",
+      "تواصل معي",
+      "تواصل عام",
+      "موضوع عام",
+      "راسلني"
+    ],
+    "answer": "أترك إيميلي أو رقمي ليتواصل معي رامي",
+    "follow": [],
+    "message": ""
+  },
+  "news": {
+    "title": "أحب أعرف شو الجديد عندكم",
+    "questions": [
+      "اشترك",
+      "اشتراك",
+      "اشترك بالاخبار",
+      "اخباركم",
+      "جديدكم",
+      "كل جديد",
+      "كل ما هو جديد",
+      "جديد رامي",
+      "اخر الاخبار",
+      "تحديثاتكم",
+      "النشرة البريدية",
+      "newsletter",
+      "subscribe"
+    ],
+    "answer": "أحب أعرف شو الجديد عندكم",
+    "follow": [],
     "message": ""
   }
 };
@@ -430,31 +677,70 @@ a{color:#ffb09c;display:block}main button{display:block;margin:7px 0;border:1px 
 #launch:active{transform:scale(.9)}
 }
 @media(max-width:700px){#launch{width:60px;height:68px}}
-</style><section lang="ar"><article hidden aria-label="مساعد رامي"><header><b>✦　مساعد رامي</b><button aria-label="محادثة جديدة">↻</button><button aria-label="إغلاق">×</button></header><main role="log"></main><small></small><form><input aria-label="سؤالك" placeholder="اكتب سؤالك هنا…" maxlength="240" required autocomplete="off"><button>إرسال</button></form></article><button id="launch" aria-expanded="false"></button></section>`;
+form[hidden]{display:none}.lead{display:block;padding:12px;border-radius:14px}.lead label,.lead small{display:block;margin:10px 0}.lead small{padding:0}.lead select,.lead input:not([type=checkbox]){box-sizing:border-box;background:#10212d;color:white;padding:7px;width:100%;border:1px solid #537181;border-radius:8px;font:inherit}.lead button{width:100%;font-size:14px}.lead button[type=button]{background:none;color:white}.permit{font-size:13px}.lead input[type=checkbox]{accent-color:#ff927c}</style><section lang="ar"><article hidden aria-label="مساعد رامي"><header><b>✦　مساعد رامي</b><button aria-label="محادثة جديدة">↻</button><button aria-label="إغلاق">×</button></header><main role="log"></main><small></small><form><input aria-label="سؤالك" placeholder="اكتب سؤالك هنا…" maxlength="240" required autocomplete="off"><button>إرسال</button></form></article><button id="launch" aria-expanded="false"></button></section>`;
 const $=s=>root.querySelector(s),panel=$('article'),log=$('main'),launch=$('#launch'),input=$('input'),form=$('form');
 let active;
 function bubble(text,me=false){
  const p=document.createElement('p');p.textContent=text;if(me)p.className='me';log.append(p);log.scrollTop=log.scrollHeight;return p;
 }
-const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[ً-ٟـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const norm=s=>s.replace(/👋/gu,' مرحبا ').toLowerCase().normalize('NFKC').replace(/[ً-ٟـ]/g,'').replace(/[إأآ]/g,'ا').replace(/([ء-ي])\1+/gu,'$1').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function classify(q){
  const s=norm(q),tokens=s.split(' ');
+ if(!s)return [];
  const hits=Object.keys(db).filter(id=>db[id].questions.some(t=>{
  const term=norm(t);
  if(!term)return false;
  if((' '+s+' ').includes(' '+term+' '))return true;
  return term.length>=3&&/^[ء-ي]+$/.test(term)&&tokens.some(x=>x.replace(/^[وف]?((ب|ل)?ال)?/,'')===term||x==='و'+term||x===term+'ه'||x===term+'ها'||x===term+'ك'||x===term+'ي');
  }));
- const priority=['private','community','duration','suggest','mine','meeting','price','custom','work','contact','web','desktop','services'];
+ const priority=['callback','private','news','community','duration','suggest','mine','meeting','price','custom','work','contact','web','desktop','services'];
  return [...new Set([...priority,...Object.keys(db).filter(k=>k!=='hello'),'hello'])].filter(i=>hits.includes(i));
 }
 function option(id){
  const b=document.createElement('button');b.textContent=db[id].title;
  b.onclick=()=>{stop();bubble(db[id].title,true);show(id)};log.append(b)
 }
+function lead(id){
+ stop();
+ const news=id==='news';
+ const card=document.createElement('form');
+ card.className='lead';
+ card.innerHTML=`<strong>${news?'أخبار رامي ومشاريعه':'طلب تواصل مع رامي'}</strong>
+ <label>كيف بتحب نوصلك؟<select><option value="email">البريد الإلكتروني</option><option value="tel">رقم الموبايل</option></select></label>
+ <label><span>بريدك الإلكتروني</span><input type="email" dir="ltr" required maxlength="150" autocomplete="email" placeholder="name@example.com"></label>
+ <label class="permit"><input type="checkbox" required> ${news?'أرغب بتلقّي أخبار المشاريع والخدمات الجديدة، ويمكنني طلب إيقافها بأي وقت.':'أوافق أن يتواصل معي رامي بخصوص طلبي فقط.'}</label>
+ <small>اختياري. راجع الرسالة وأرسلها بنفسك. فتح واتساب أو البريد ينقل المسودة للتطبيق المختار.</small>
+ <button type="submit" value="mail">مراجعة بالبريد ↗</button><button type="submit" value="wa">مراجعة بواتساب ↗</button><button type="button">مش الآن</button>`;
+ const field=card.querySelector('input'),kind=card.querySelector('select');
+ kind.onchange=()=>{
+  const tel=kind.value==='tel';
+  field.type=kind.value;field.autocomplete=kind.value;field.value='';field.setCustomValidity('');
+  field.previousElementSibling.textContent=tel?'رقمك مع رمز الدولة':'بريدك الإلكتروني';
+  field.placeholder=tel?'+970 5X XXX XXXX':'name@example.com';
+  field.focus();
+ };
+ field.oninput=()=>field.setCustomValidity('');
+ card.querySelector('[type=button]').onclick=start;
+ card.onsubmit=e=>{
+  e.preventDefault();
+  const value=field.value.trim().replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632));
+  if(kind.value==='tel'&&!/^\+?[0-9]{7,15}$/.test(value.replace(/[ ()-]/g,''))){
+   field.setCustomValidity('أدخل رقم موبايل صحيحًا مع رمز الدولة');field.reportValidity();return;
+  }
+  const subject=news?'طلب الاشتراك بأخبار رامي':'طلب تواصل عام';
+  const msg=(news?'مرحبًا رامي، أرغب بالاشتراك في أخبار مشاريعك وخدماتك الجديدة.':'مرحبًا رامي، أرجو التواصل معي بخصوص موضوع عام فقط.')+'\n'+(kind.value==='tel'?'رقم الموبايل':'البريد الإلكتروني')+' — '+value;
+  const body=encodeURIComponent(msg);
+  if(e.submitter?.value==='wa')window.open('https://wa.me/972599626669?text='+body,'_blank','noopener,noreferrer');
+  else location.href='mailto:rami.sadaa@gmail.com?subject='+encodeURIComponent(subject)+'&body='+body;
+ };
+ log.replaceChildren(card);log.scrollTop=0;form.hidden=true;kind.focus();
+}
 function show(id,extra=[]){
+ if(['callback','news'].includes(id))return lead(id);
  const entry=db[id]||db.unknown;
- const p=bubble(entry.answer);
+ const greeting=extra.find(k=>['salam','morning','evening','hello'].includes(k));
+ const intro={salam:'وعليكم السلام ورحمة الله وبركاته! ',morning:'صباح النور! ',evening:'مساء النور! ',hello:'أهلًا فيك! '};
+ const p=bubble((greeting&&!intro[id]&&!['private','bye'].includes(id)?intro[greeting]:'')+entry.answer);
  function link(label,url){const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';p.append(a)}
  if(entry.message){
   link('فتح رسالة واتساب ↗', 'https://wa.me/972599626669?text=' + encodeURIComponent(entry.message));
@@ -469,8 +755,9 @@ function show(id,extra=[]){
 }
 function stop(){active?.abort();active=null;form.querySelector('button').disabled=false;log.querySelector('[data-wait]')?.remove()}
 function start(){
+ form.hidden=false;input.value='';
  stop();log.replaceChildren();bubble('أهلًا فيك! شو حاب تعرف عن شغل رامي؟ اختار سؤال أو اكتب بطريقتك.');
- for(const id of ['price','meeting','custom','community','services','work','contact'])option(id);
+ for(const id of ['price','meeting','contact','custom','community','services','work','news'])option(id);
  log.scrollTop=0;
 }
 const robot=`<svg viewBox="0 0 100 112" aria-hidden="true">
@@ -500,7 +787,7 @@ function paintButton(){
  launch.title=panel.hidden?'AI Agent':'إغلاق المحادثة';
 }
 paintButton();
-function toggle(){panel.hidden=!panel.hidden;launch.setAttribute('aria-expanded',String(!panel.hidden));paintButton();if(panel.hidden)launch.focus();else $('header button').focus()}
+function toggle(){if(log.querySelector('.lead'))start();panel.hidden=!panel.hidden;launch.setAttribute('aria-expanded',String(!panel.hidden));paintButton();if(panel.hidden)launch.focus();else $('header button').focus()}
 launch.onclick=toggle;$('header button').onclick=start;$('header button:last-child').onclick=toggle;
 root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle()});
 const live=/^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(endpoint)&&location.origin==='https://ramisadaa.github.io';
@@ -512,7 +799,9 @@ if(location.protocol!=='file:')fetch(source,{cache:'no-cache'}).then(r=>r.json()
 }).catch(()=>{});
 form.onsubmit=async e=>{
  e.preventDefault();const q=input.value.trim();if(active||q.length<2)return;
- input.value='';bubble(q,true);
+ input.value='';
+ if(/@|(?:[0-9٠-٩][ ()+.-]*){7}/.test(q)){show('contact');return}
+ bubble(q,true);
  const hits=classify(q);
  if(hits.length){show(hits[0],hits.slice(1));return}
  if(!live||/[@0-9٠-٩]|https?:/i.test(q)){show('unknown');return}
@@ -522,7 +811,7 @@ form.onsubmit=async e=>{
  try{
   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q}),signal:c.signal});
   if(!res.ok)throw Error();
-  const {id}=await res.json();if(active===c)show(typeof id==='string'&&Object.hasOwn(answers,id)?id:'unknown');
+  const {id}=await res.json();if(active===c)show(typeof id==='string'&&Object.hasOwn(db,id)?id:'unknown');
  }catch{if(active===c)show('unknown')}
  finally{clearTimeout(timeout);if(active===c)stop()}
 };

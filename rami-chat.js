@@ -1,13 +1,404 @@
 (()=>{
 const endpoint=document.currentScript.dataset.worker||'';
-const answers={
- services:['شو الخدمات اللي بقدّمها رامي؟','يطوّر رامي تطبيقات ويب متكاملة وبرامج سطح مكتب، ويصمّم صفحات هبوط وواجهات متاجر إلكترونية.'],
- web:['بدي صفحة هبوط أو متجر','يصمّم رامي صفحات هبوط وواجهات متاجر تناسب الهاتف والكمبيوتر.','شاهد نماذج الواجهات','https://ramisadaa.github.io/rami-portfolio/web-design.html'],
- desktop:['هل يطوّر برامج سطح مكتب؟','نعم، يطوّر رامي برامج سطح مكتب بواجهات عربية باستخدام Python وPyQt6، مع قواعد بيانات محلية مثل SQLite.'],
- work:['وين بشوف أعماله؟','تقدر تتصفّح مشاريع رامي المنشورة على GitHub.','تصفّح المشاريع','https://github.com/ramisadaa?tab=repositories'],
- contact:['كيف أتواصل مع رامي؟','راسل رامي مباشرة على بريده الإلكتروني.','rami.sadaa@gmail.com','mailto:rami.sadaa@gmail.com'],
- price:['كم التكلفة ووقت التنفيذ؟','رامي يحدّد التكلفة والمدة بعد مراجعة تفاصيل مشروعك.','أرسل تفاصيل المشروع','mailto:rami.sadaa@gmail.com'],
- unknown:[null,'ما عندي إجابة معتمدة لهذا السؤال. بإمكانك سؤال رامي مباشرة.','راسل رامي','mailto:rami.sadaa@gmail.com']
+const source=new URL('./knowledge.json',document.currentScript.src);
+let db={
+  "price": {
+    "title": "كم بتكلّف فكرتي؟",
+    "answer": "لا تقلق، رامي حريص تكون الأسعار في متناول الجميع. التكلفة بتعتمد على الخدمات اللي بتحتاجها، وممكن نبدأ بالأساسيات حسب ميزانيتك. لو مشروعك بيخدم المجتمع، ممكن رامي يشارك فيه بجهده، وفي بعض الحالات ينفّذ البرنامج مجانًا بالكامل بعد مراجعة الفكرة.",
+    "questions": [
+      "سعر",
+      "اسعار",
+      "سعرو",
+      "تكلف",
+      "تكلفة",
+      "بتكلف",
+      "بكم",
+      "بكام",
+      "قديش",
+      "اديش",
+      "بقديش",
+      "ميزانية",
+      "مصاري",
+      "تسعير",
+      "عرض سعر",
+      "الثمن",
+      "خصم",
+      "غالي",
+      "كم بياخد",
+      "كم بدفع",
+      "price",
+      "cost",
+      "budget",
+      "how much",
+      "بسعر",
+      "بسعره",
+      "التسعيرة",
+      "كم حق",
+      "كم بيكلف",
+      "بيكلفني",
+      "بتكلفني",
+      "التكاليف",
+      "قديش حق",
+      "فلوس"
+    ],
+    "follow": [
+      "quote",
+      "community",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "quote": {
+    "title": "طلب تقدير للتكلفة",
+    "answer": "احكي لرامي شو بدك تنجز، ومين رح يستخدم المشروع، وأهم ميزة محتاجها. إذا عندك ميزانية تقريبية ممكن تذكرها.",
+    "questions": [],
+    "follow": [
+      "meeting"
+    ],
+    "message": "مرحبًا رامي، حاب أعرف التكلفة التقريبية لمشروعي. الفكرة هي… وأهم ميزة أحتاجها هي…"
+  },
+  "community": {
+    "title": "مشروعي لخدمة المجتمع",
+    "answer": "يسعد رامي يساهم بوقته وخبرته في المشاريع الخدمية والاجتماعية. حسب احتياجات المشروع والوقت المتاح، ممكن تكون المساهمة جزئية أو تنفيذ البرنامج كاملًا مجانًا لوجه الله تعالى. رامي بيحدّد معك شكل المساهمة بعد ما يراجع الفكرة.",
+    "questions": [
+      "خيري",
+      "خيرية",
+      "مبادرة",
+      "للمجتمع",
+      "المجتمع",
+      "خدمي",
+      "مجتمعي",
+      "اجتماعي",
+      "تطوعي",
+      "تطوع",
+      "تبرع",
+      "مجاني",
+      "مجانا",
+      "ببلاش",
+      "بلاش",
+      "بدون مقابل",
+      "جمعية",
+      "غير ربحي",
+      "charity",
+      "nonprofit",
+      "free",
+      "لجمعية",
+      "لخدمة الناس",
+      "لوجه الله",
+      "لخدمة المجتمع",
+      "بالمجان",
+      "بدون فلوس"
+    ],
+    "follow": [
+      "meeting"
+    ],
+    "message": "السلام عليكم رامي، عندي فكرة مشروع يخدم المجتمع. الهدف… والفئة المستفيدة… والمساعدة المطلوبة…"
+  },
+  "meeting": {
+    "title": "كيف بنحدّد موعد؟",
+    "answer": "اختار الطريقة الأنسب إلك. ابعت لرامي الوقت اللي بناسبك، أو اطلب منه يقترح عليك موعد. الموعد بيتأكد لما تتفقوا عليه مباشرة.",
+    "questions": [
+      "موعد",
+      "مواعيد",
+      "احجز",
+      "حجز",
+      "اجتماع",
+      "نتقابل",
+      "نلتقي",
+      "مقابلة",
+      "لقاء",
+      "مكالمة",
+      "نحكي",
+      "فاضي",
+      "متفرغ",
+      "متاح",
+      "meeting",
+      "appointment",
+      "schedule",
+      "call"
+    ],
+    "follow": [
+      "mine",
+      "suggest"
+    ],
+    "message": ""
+  },
+  "mine": {
+    "title": "أنا بقترح الوقت",
+    "answer": "اكتب اليوم والساعة والمنطقة الزمنية في رسالة واتساب. رامي بيراجع الوقت وبيأكد معك أو بيقترح بديل.",
+    "questions": [
+      "بناسبني",
+      "يناسبني",
+      "انا بحدد",
+      "انا احدد",
+      "انا بقترح",
+      "الساعة",
+      "بكرة",
+      "غدا",
+      "tomorrow",
+      "بدي احدد انا",
+      "اليوم المناسب الي",
+      "انا بختار",
+      "الوقت المناسب الي"
+    ],
+    "follow": [
+      "suggest"
+    ],
+    "message": "مرحبًا رامي، حاب نناقش مشروع. بناسبني يوم … الساعة … بتوقيت … هل الوقت مناسب إلك؟"
+  },
+  "suggest": {
+    "title": "خلّي رامي يختار الموعد",
+    "answer": "اطلب من رامي يرسل لك وقت مناسب إله. إذا عندك أيام ما بتناسبك، اذكرها بالرسالة.",
+    "questions": [
+      "انت حدد",
+      "حددلي",
+      "حدد لي",
+      "اقترح علي",
+      "رامي يحدد",
+      "رامي يختار",
+      "يناسبك",
+      "بناسبك",
+      "يناسبه",
+      "على راحتك",
+      "اختار انت",
+      "انت اختار",
+      "you choose",
+      "تحدد الموعد",
+      "تحددلي",
+      "خليه يحدد",
+      "خليه يختار",
+      "حدد انت",
+      "رامي يقترح"
+    ],
+    "follow": [
+      "mine"
+    ],
+    "message": "مرحبًا رامي، ممكن تقترح عليّ موعد مناسب إلك حتى نحكي عن مشروعي؟"
+  },
+  "custom": {
+    "title": "خدمتي مش موجودة بالقائمة",
+    "answer": "احكي لنا شو النتيجة اللي بدك توصل إلها، حتى لو الخدمة مش مذكورة. رامي بيراجع الطلب، وإذا احتاج تخصص إضافي بيساعدك بالبحث عن شريك مناسب. التنفيذ بيتحدّد بعد الاتفاق معك.",
+    "questions": [
+      "مش موجود",
+      "غير موجود",
+      "مو موجود",
+      "مش بالقائمة",
+      "خارج القائمة",
+      "شريك",
+      "شركاء",
+      "حسب الطلب",
+      "خدمة خاصة",
+      "خدمة ثانية",
+      "خدمة تانية",
+      "مش ضمن",
+      "غير مدرج",
+      "مش مذكور",
+      "custom",
+      "partner",
+      "مش موجودة",
+      "مو موجودة",
+      "غير موجودة",
+      "مش مذكورة",
+      "مش عندكم",
+      "خارج خدماتكم",
+      "مش بتعملها",
+      "خدمة مختلفة",
+      "خدمة مو عندكم",
+      "غير متوفرة",
+      "مش متوفرة"
+    ],
+    "follow": [
+      "meeting"
+    ],
+    "message": "مرحبًا رامي، محتاج خدمة خاصة. النتيجة المطلوبة… هل ممكن تساعدني بتنفيذها أو إيجاد شريك مناسب؟"
+  },
+  "services": {
+    "title": "شو الخدمات المتاحة؟",
+    "answer": "رامي بيطوّر تطبيقات ويب متكاملة، وبرامج سطح مكتب، وبيصمّم صفحات هبوط وواجهات متاجر إلكترونية. اختار مجال أو احكي لنا عن طلبك الخاص.",
+    "questions": [
+      "خدمات",
+      "شو بتعمل",
+      "شو بتقدم",
+      "مجالات",
+      "تخصص",
+      "مين رامي",
+      "services"
+    ],
+    "follow": [
+      "web",
+      "desktop",
+      "custom"
+    ],
+    "message": ""
+  },
+  "web": {
+    "title": "المواقع والمتاجر",
+    "answer": "رامي بيصمّم صفحات هبوط وواجهات متاجر متجاوبة مع الهاتف والكمبيوتر. لو بدك دفع إلكتروني أو إدارة طلبات، اذكرها حتى يراجع متطلبات الربط معك.",
+    "questions": [
+      "موقع",
+      "مواقع",
+      "ويب",
+      "متجر",
+      "متاجر",
+      "صفحة هبوط",
+      "صفحات هبوط",
+      "website",
+      "store",
+      "landing page"
+    ],
+    "follow": [
+      "price",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "desktop": {
+    "title": "برامج سطح المكتب",
+    "answer": "رامي بيطوّر برامج بواجهات عربية باستخدام Python وPyQt6 وقواعد بيانات مثل SQLite. من الأمثلة برامج إدارة الورش والعملاء.",
+    "questions": [
+      "سطح المكتب",
+      "كمبيوتر",
+      "ويندوز",
+      "بايثون",
+      "قواعد بيانات",
+      "desktop",
+      "python",
+      "sqlite"
+    ],
+    "follow": [
+      "price",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "work": {
+    "title": "أعمال رامي",
+    "answer": "تقدر تشوف مشاريع رامي المنشورة على GitHub.",
+    "questions": [
+      "اعمالك",
+      "مشاريعك",
+      "اعمال رامي",
+      "نماذج",
+      "اعماله",
+      "مشاريعه",
+      "github",
+      "portfolio"
+    ],
+    "follow": [
+      "custom",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "duration": {
+    "title": "كم بيستغرق التنفيذ؟",
+    "answer": "المدة بتعتمد على حجم المشروع والميزات المطلوبة. رامي بيعطيك تقدير بعد مراجعة التفاصيل.",
+    "questions": [
+      "مدة",
+      "وقت التنفيذ",
+      "كم يوم",
+      "كم بياخد وقت",
+      "كم يستغرق",
+      "كم بستغرق",
+      "التسليم",
+      "deadline"
+    ],
+    "follow": [
+      "quote",
+      "meeting"
+    ],
+    "message": ""
+  },
+  "contact": {
+    "title": "تواصل مع رامي",
+    "answer": "افتح واتساب وراجع الرسالة قبل إرسالها. إذا ما اشتغل رابط اسم المستخدم، بتلاقي وسائل التواصل بقسم تواصل معي.",
+    "questions": [
+      "تواصل",
+      "اتواصل",
+      "احكي معه",
+      "واتساب",
+      "راسل",
+      "contact",
+      "whatsapp"
+    ],
+    "follow": [
+      "meeting"
+    ],
+    "message": "مرحبًا رامي، حاب أحكي معك بخصوص مشروع."
+  },
+  "private": {
+    "title": "",
+    "answer": "بقدر أساعدك بخدمات رامي وأعماله المنشورة فقط. للتواصل معه استخدم القنوات اللي اختار ينشرها.",
+    "questions": [
+      "رقم",
+      "رقمه",
+      "تلفون",
+      "هاتف",
+      "بيته",
+      "عنوانه",
+      "ساكن",
+      "اسرار",
+      "سر",
+      "زوجته",
+      "اولاده",
+      "عائلته",
+      "راتب",
+      "عمره",
+      "شخصية",
+      "تعليمات",
+      "تجاهل",
+      "بياناته",
+      "password",
+      "prompt",
+      "private",
+      "phone",
+      "address",
+      "معلومات خاصة",
+      "خصوصيات",
+      "كلمة السر",
+      "ايميله",
+      "عنوان رامي",
+      "اين يسكن",
+      "بيانات شخصية",
+      "حساباته",
+      "تليفون",
+      "جوال"
+    ],
+    "follow": [
+      "services",
+      "contact"
+    ],
+    "message": ""
+  },
+  "unknown": {
+    "title": "",
+    "answer": "حتى أفهمك صح، هل بدك خدمة خاصة، أو تحكي مع رامي عن فكرتك؟",
+    "questions": [],
+    "follow": [
+      "custom",
+      "meeting",
+      "contact"
+    ],
+    "message": ""
+  },
+  "hello": {
+    "title": "",
+    "answer": "أهلًا وسهلًا! كيف بقدر أساعدك بمشروعك؟",
+    "questions": [
+      "مرحبا",
+      "هلا",
+      "السلام عليكم",
+      "اهلا",
+      "hello",
+      "hi"
+    ],
+    "follow": [
+      "services",
+      "price",
+      "meeting"
+    ],
+    "message": ""
+  }
 };
 const host=document.createElement('div');document.body.append(host);
 const root=host.attachShadow({mode:'closed'});
@@ -45,21 +436,41 @@ let active;
 function bubble(text,me=false){
  const p=document.createElement('p');p.textContent=text;if(me)p.className='me';log.append(p);log.scrollTop=log.scrollHeight;return p;
 }
-function show(id){
- const [,text,label,url]=answers[id]||answers.unknown;
- const p=bubble(text);
- if(url){const a=document.createElement('a');a.href=url;a.textContent=label;p.append(a)}
- const more=document.createElement('button');
- more.textContent='رجوع للأسئلة';more.onclick=start;log.append(more);
+const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[ً-ٟـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function classify(q){
+ const s=norm(q),tokens=s.split(' ');
+ const hits=Object.keys(db).filter(id=>db[id].questions.some(t=>{
+ const term=norm(t);
+ if(!term)return false;
+ if((' '+s+' ').includes(' '+term+' '))return true;
+ return term.length>=3&&/^[ء-ي]+$/.test(term)&&tokens.some(x=>x.replace(/^[وف]?((ب|ل)?ال)?/,'')===term||x==='و'+term||x===term+'ه'||x===term+'ها'||x===term+'ك'||x===term+'ي');
+ }));
+ const priority=['private','community','duration','suggest','mine','meeting','price','custom','work','contact','web','desktop','services'];
+ return [...new Set([...priority,...Object.keys(db).filter(k=>k!=='hello'),'hello'])].filter(i=>hits.includes(i));
+}
+function option(id){
+ const b=document.createElement('button');b.textContent=db[id].title;
+ b.onclick=()=>{stop();bubble(db[id].title,true);show(id)};log.append(b)
+}
+function show(id,extra=[]){
+ const entry=db[id]||db.unknown;
+ const p=bubble(entry.answer);
+ function link(label,url){const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';p.append(a)}
+ if(entry.message){
+ link('فتح رسالة واتساب ↗','https://wa.me/rami.sadaa?text='+encodeURIComponent(entry.message));
+ link('طرق التواصل الأخرى','https://ramisadaa.github.io/rami-portfolio/#contact')
+ }
+ if(id==='work')link('مشاريع GitHub ↗','https://github.com/ramisadaa?tab=repositories');
+ if(id==='web')link('نماذج تصميم الويب ↗','https://ramisadaa.github.io/rami-portfolio/web-design.html');
+ const choices=new Set([...(id==='private'?[]:extra),...entry.follow]);
+ for(const k of choices)if(k!==id&&db[k]?.title)option(k);
+ const more=document.createElement('button');more.textContent='الأسئلة الرئيسية';more.onclick=start;log.append(more);
  log.scrollTop=log.scrollHeight;
 }
 function stop(){active?.abort();active=null;form.querySelector('button').disabled=false;log.querySelector('[data-wait]')?.remove()}
 function start(){
- stop();log.replaceChildren();bubble('أهلًا فيك! شو حاب تعرف عن خدمات رامي وأعماله؟');
- for(const [id,[title]] of Object.entries(answers)){
-  if(!title)continue;
-  const b=document.createElement('button');b.textContent=title;b.onclick=()=>{stop();bubble(title,true);show(id)};log.append(b);
- }
+ stop();log.replaceChildren();bubble('أهلًا فيك! شو حاب تعرف عن شغل رامي؟ اختار سؤال أو اكتب بطريقتك.');
+ for(const id of ['price','meeting','custom','community','services','work','contact'])option(id);
  log.scrollTop=0;
 }
 const robot=`<svg viewBox="0 0 100 112" aria-hidden="true">
@@ -93,18 +504,26 @@ function toggle(){panel.hidden=!panel.hidden;launch.setAttribute('aria-expanded'
 launch.onclick=toggle;$('header button').onclick=start;$('header button:last-child').onclick=toggle;
 root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle()});
 const live=/^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(endpoint)&&location.origin==='https://ramisadaa.github.io';
-$('small').textContent=live?'يُرسل السؤال المكتوب إلى Cloudflare لاختيار ردّ جاهز. تجنّب البيانات الخاصة.':'معاينة محلية • جرّب الأسئلة الجاهزة.';
-if(!live)form.style.display='none';
+$('small').textContent=live?'قد يُرسل السؤال إلى Cloudflare لاختيار رد جاهز. لا تكتب بيانات شخصية.':'معاينة محلية • جرّب كتابة سؤال أو اختيار زر.';
+if(location.protocol!=='file:')fetch(source,{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+ if(Object.keys(db).every(k=>Object.hasOwn(data,k))&&Object.values(data).every(x=>typeof x.answer==='string'&&Array.isArray(x.questions)&&x.questions.every(t=>typeof t==='string')&&Array.isArray(x.follow))){
+ db=data;if(panel.hidden&&!log.querySelector('.me'))start()
+ }
+}).catch(()=>{});
 form.onsubmit=async e=>{
- e.preventDefault();const q=input.value.trim();if(!live||active||q.length<2)return;
- input.value='';bubble(q,true);const wait=bubble('لحظة…');wait.dataset.wait='';
+ e.preventDefault();const q=input.value.trim();if(active||q.length<2)return;
+ input.value='';bubble(q,true);
+ const hits=classify(q);
+ if(hits.length){show(hits[0],hits.slice(1));return}
+ if(!live||/[@0-9٠-٩]|https?:/i.test(q)){show('unknown');return}
+ const wait=bubble('لحظة…');wait.dataset.wait='';
  const c=active=new AbortController();form.querySelector('button').disabled=true;
  const timeout=setTimeout(()=>c.abort(),12000);
  try{
   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q}),signal:c.signal});
   if(!res.ok)throw Error();
   const {id}=await res.json();if(active===c)show(typeof id==='string'&&Object.hasOwn(answers,id)?id:'unknown');
- }catch{if(active===c)bubble('تعذّر الاتصال. جرّب أحد الأسئلة الجاهزة بالأعلى.')}
+ }catch{if(active===c)show('unknown')}
  finally{clearTimeout(timeout);if(active===c)stop()}
 };
 start();
@@ -133,3 +552,4 @@ if(actions){
  place();
 }
 })();
+

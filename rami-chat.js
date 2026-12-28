@@ -457,8 +457,8 @@ function show(id,extra=[]){
  const p=bubble(entry.answer);
  function link(label,url){const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';p.append(a)}
  if(entry.message){
- link('فتح رسالة واتساب ↗','https://wa.me/rami.sadaa?text='+encodeURIComponent(entry.message));
- link('طرق التواصل الأخرى','https://ramisadaa.github.io/rami-portfolio/#contact')
+  link('فتح رسالة واتساب ↗', 'https://wa.me/972599626669?text=' + encodeURIComponent(entry.message));
+  link('طرق التواصل الأخرى','https://ramisadaa.github.io/rami-portfolio/#contact')
  }
  if(id==='work')link('مشاريع GitHub ↗','https://github.com/ramisadaa?tab=repositories');
  if(id==='web')link('نماذج تصميم الويب ↗','https://ramisadaa.github.io/rami-portfolio/web-design.html');

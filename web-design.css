@@ -5,3 +5,4 @@
 @media(max-width:900px){.service-hero{gap:20px}.service-visual{height:360px}.browser-card{height:240px}.browser-content{padding:15px}.browser-product{width:110px;height:145px}.mobile-card{width:115px;height:210px}.browser-heading strong{font-size:20px}}
 @media(max-width:700px){.service-hero{grid-template-columns:1fr;padding-block:65px 80px;gap:20px}.service-copy h1{font-size:42px}.service-visual{height:310px}.browser-card{width:90%;height:230px;transform:rotate(-4deg) translateX(10px)}.mobile-card{left:0;bottom:0}.service-grid,.examples-grid{grid-template-columns:1fr}.web-contact .container{display:block}.web-contact .button{margin-top:20px}}
 @media(max-width:430px){.browser-content{grid-template-columns:1fr 90px}.browser-heading strong{font-size:17px}.browser-product{width:88px;height:125px}.mobile-card{width:93px;height:185px;padding:11px}.mobile-orb{width:55px;height:55px;left:18px}.mobile-card strong{font-size:12px}}
+

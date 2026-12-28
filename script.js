@@ -78,3 +78,4 @@ if (spaceBackground && !reduceMotion) {
     window.setInterval(createShootingStar, 10000);
   }, 3500);
 }
+

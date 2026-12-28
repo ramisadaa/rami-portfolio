@@ -28,3 +28,4 @@
 @media(max-width:980px){.skills-layout{grid-template-columns:1fr}.skills-bars,.skills-display{grid-column:1;grid-row:auto}.skills-display,.skills-idle{min-height:270px}}
 @media(max-width:600px){.skills-heading{margin-bottom:25px}.skills-heading h2{font-size:37px}.skills-bar{gap:10px;min-height:68px;padding:10px 12px;border-radius:13px}.skills-bar-head{flex-basis:122px;padding-left:8px;gap:6px;min-height:46px}.skills-bar h3{font-size:11px;letter-spacing:-.025em}.skills-bar-symbol{width:22px;height:22px;flex-basis:22px;font-size:11px}.skills-icon-row{gap:7px}.skills-icon{flex-basis:43px;width:43px;height:43px}.skills-brand-logo svg{width:29px;height:29px}.skills-display,.skills-idle{min-height:250px}}
 @media(prefers-reduced-motion:reduce){.skills-icon:after{display:none}.skills-content.is-visible,.skills-content.is-exiting,.skills-idle.is-returning{animation:none}}
+

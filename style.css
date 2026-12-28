@@ -37,3 +37,15 @@ body>main,body>.site-header,body>.site-footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.shooting-star{display:none!important}.typewriter-cursor{animation:none}}
 @media(min-width:701px){.about-content{grid-column:1;grid-row:1}.section-intro{grid-column:2;grid-row:1}.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-panel.learning{grid-column:auto}}
 @media(max-width:700px){.about-grid{flex-direction:column}.about-content{order:0}.section-intro{order:1}.skills-grid{grid-template-columns:1fr}}
+
+/* Portrait revision: a cutout sits naturally in front of the accent ring. */
+.hero-visual{isolation:isolate;overflow:visible}
+.hero-visual:after{content:"";position:absolute;z-index:0;width:365px;height:365px;left:50%;top:76px;transform:translateX(-50%);border:19px solid var(--accent);border-radius:50%;background:radial-gradient(circle at 50% 45%,#273b46 0%,#142630 70%);box-shadow:0 0 0 22px #ff806d0b,0 25px 85px #0007}
+.hero-visual:before{z-index:-1}
+.portrait-frame{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:flex-end;width:100%;height:100%;max-width:none;border:0;border-radius:0;overflow:hidden;background:transparent;box-shadow:none;transform:none}
+.portrait-frame img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:translateY(38px) scale(1.13);transform-origin:center bottom;filter:drop-shadow(0 24px 24px #0007)}
+.orbit{z-index:0}.visual-label{z-index:3;bottom:5px;left:15px;transform:none;background:#152a35e8;border:1px solid #ff806d55;border-radius:3px;padding:9px 11px;backdrop-filter:blur(8px)}
+.hero h1{min-height:2.9em}
+.hero-typewriter{white-space:nowrap;font-size:clamp(23px,2.75vw,40px)}
+@media(max-width:950px){.hero-visual:after{width:285px;height:285px;top:62px;border-width:15px}.portrait-frame img{transform:translateY(32px) scale(1.16)}}
+@media(max-width:700px){.hero-visual:after{width:230px;height:230px;top:48px;border-width:13px}.portrait-frame img{transform:translateY(28px) scale(1.16)}.visual-label{left:0;bottom:0;font-size:10px;padding:6px 8px}.hero h1{min-height:2.8em}.hero-typewriter{font-size:clamp(18px,5.2vw,29px)}}
